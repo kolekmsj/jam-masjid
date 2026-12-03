@@ -1,8 +1,7 @@
 # Jam Masjid Digital (Android APK)
 
-Aplikasi Display Jam Masjid Digital lengkap dengan tampilan wallpaper berganti, jadwal sholat otomatis (PrayTimes.js), hitung mundur menuju adzan, layar adzan, hitung mundur iqomah + suara beep, layar sholat, mode khutbah Jum'at, slide hadits/informasi, dan running text.
-
-## Fitur Utama
-- **Tampilan Asli Display-Masjid**: Layout jam besar, tanggal, jadwal sholat 5 waktu, slide hadits/pengumuman, logo masjid, dan running text berjalan.
-- **Pengaturan Offline di Aplikasi**: Ketuk ikon roda gigi (`⚙`) di pojok kanan atas untuk mengubah nama masjid, lokasi, koordinat latitude/longitude, koreksi menit waktu sholat, durasi iqomah, running text, dan tes tampilan/suara tanpa memerlukan server PHP.
-- **Build APK Otomatis Tanpa Secret**: Workflow `.github/workflows/build-apk.yml` otomatis membuat keystore tanda tangan, memasang ikon dari `icon.png`, mengatur layar landscape, dan menghasilkan `Jam-Masjid-Digital.apk`.
+Aplikasi Jam Masjid Digital untuk layar TV/tablet/HP dengan:
+- Tampilan utama biru gradasi, kartu nama & lokasi masjid di kiri atas, tanggal Masehi & Hijriah + hitung mundur sholat berikutnya di kanan atas, jam analog berjarum detik merah di kiri bawah, bilah jadwal 6 waktu sholat (Subuh, Syuruq, Dzuhur/Jumu'ah, Ashar, Maghrib, Isya) dengan highlight aktif, serta teks berjalan di bawah.
+- Halaman **Pengaturan** lengkap (Mode Tampilan Layar Tengah, Identitas & Koordinat/GPS/Kota Cepat/Hijriah/Jumat, Background Galeri/URL/Slideshow, YouTube, Jadwal Sholat/Jeda Iqomah/Koreksi Ihtiyat, Petugas Sholat Jumat, Pengumuman/Laporan Kegiatan/Running Text).
+- Fitur **Kontrol & Remote dari HP Lain di Jaringan Lokal** melalui tautan sinkronisasi (`#remote=...`) serta `BroadcastChannel` dan `localStorage`.
+- Seluruh file asli dan aset proyek tetap dipertahankan tanpa dikurangi.
