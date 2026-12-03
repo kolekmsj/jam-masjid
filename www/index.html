@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Jam Masjid Digital</title>
+    <link rel="icon" type="image/png" href="icon.png"/>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        #settings-trigger {
+            position: fixed;
+            top: 12px;
+            right: 14px;
+            z-index: 120;
+            background: rgba(0, 0, 0, 0.35);
+            color: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s ease;
+        }
+        #settings-trigger:hover {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+        }
+        #masjid-header-badge {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            padding: 4px 18px;
+            color: #fff;
+            font-size: 1.3vw;
+            letter-spacing: 0.5px;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+        }
+        #masjid-header-badge small {
+            opacity: 0.8;
+            margin-left: 8px;
+        }
+        .modal-content {
+            background: #18222f;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+        }
+        .modal-header {
+            border-bottom: 1px solid #334155;
+        }
+        .modal-footer {
+            border-top: 1px solid #334155;
+        }
+        .modal-title {
+            color: #fff;
+            font-weight: bold;
+        }
+        .form-control {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #fff;
+        }
+        .form-control:focus {
+            border-color: #10b981;
+            box-shadow: none;
+        }
+        .nav-tabs > li > a {
+            color: #94a3b8;
+        }
+        .nav-tabs > li.active > a,
+        .nav-tabs > li.active > a:focus,
+        .nav-tabs > li.active > a:hover {
+            background: #0f172a;
+            color: #10b981;
+            border-color: #334155 #334155 transparent;
+        }
+        .tab-pane {
+            padding-top: 15px;
+        }
+        #running-text marquee i {
+            margin: 0 10px 0 24px;
+            color: #10b981;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="preloader">
+        <div id="status">&nbsp;</div>
+    </div>
+
+    <button id="settings-trigger" type="button" title="Pengaturan Jam Masjid" data-toggle="modal" data-target="#settingsModal">
+        <i class="fa fa-cog"></i>
+    </button>
+
+    <div id="masjid-header-badge">
+        <span id="badge-nama">Musholla Ad-Din</span>
+        <small id="badge-lokasi">Bekasi</small>
+    </div>
+
+    <div id="full-screen-clock" style="display:none"></div>
+    <div id="count-down" class="full-screen" style="display:none">
+        <div class="counter">
+            <h1>COUNTER</h1>
+            <div class="hh">00<span>JAM</span></div>
+            <div class="ii">00<span>MENIT</span></div>
+            <div class="ss">00<span>DETIK</span></div>
+        </div>
+    </div>
+    <div id="display-adzan" class="full-screen" style="display:none"><div></div></div>
+    <div id="display-sholat" class="full-screen" style="display:none"></div>
+    <div id="display-khutbah" class="full-screen" style="display:none"><div></div></div>
+
+    <div id="wallpaper-carousel" class="carousel fade-carousel slide" data-ride="carousel" data-interval="15000">
+        <div class="overlay"></div>
+        <div class="carousel-inner">
+            <div class="item slides active"><div style="background-image: url(wallpaper/15822524510.jpg);"></div></div>
+            <div class="item slides"><div style="background-image: url(wallpaper/15822524511.jpg);"></div></div>
+            <div class="item slides"><div style="background-image: url(wallpaper/15822524740.jpg);"></div></div>
+        </div>
+    </div>
+
+    <div id="left-container">
+        <div id="jam"></div>
+        <div id="tgl"></div>
+        <div id="jadwal"></div>
+    </div>
+
+    <div id="right-counter" style="display:none">
+        <div class="counter">
+            <h1>COUNTER</h1>
+            <div class="hh">00<span>JAM</span></div>
+            <div class="ii">00<span>MENIT</span></div>
+            <div class="ss">00<span>DETIK</span></div>
+        </div>
+    </div>
+
+    <div id="right-container">
+        <div id="quote">
+            <div id="quote-carousel" class="carousel quote-carousel slide" data-ride="carousel" data-interval="5000" data-pause="null">
+                <div class="carousel-inner" id="quote-slides"></div>
+            </div>
+        </div>
+        <div id="logo" style="background-image: url(logo/1584790576.png);"></div>
+        <div id="running-text">
+            <div class="item">
+                <marquee id="marquee-text"></marquee>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan Offline -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" style="color:#fff;"><span>&times;</span></button>
+                    <h4 class="modal-title"><i class="fa fa-mosque"></i> Pengaturan Jam Masjid Digital</h4>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active"><a href="#tab-lokasi" role="tab" data-toggle="tab">Masjid &amp; Koordinat</a></li>
+                        <li role="presentation"><a href="#tab-timer" role="tab" data-toggle="tab">Iqomah &amp; Timer</a></li>
+                        <li role="presentation"><a href="#tab-info" role="tab" data-toggle="tab">Hadits &amp; Running Text</a></li>
+                        <li role="presentation"><a href="#tab-simulasi" role="tab" data-toggle="tab">Tes Tampilan</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="tab-lokasi">
+                            <div class="row">
+                                <div class="col-sm-6 form-group">
+                                    <label>Nama Masjid / Musholla</label>
+                                    <input type="text" id="inp-nama" class="form-control">
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label>Kota / Lokasi</label>
+                                    <input type="text" id="inp-lokasi" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 form-group">
+                                    <label>Latitude</label>
+                                    <input type="number" step="any" id="inp-lat" class="form-control">
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Longitude</label>
+                                    <input type="number" step="any" id="inp-lng" class="form-control">
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Zona Waktu (WIB=7, WITA=8, WIT=9)</label>
+                                    <input type="number" id="inp-tz" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <label>Koreksi Waktu Sholat (Menit, contoh: +2 atau -1)</label>
+                                </div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Subuh</small><input type="number" id="tune-fajr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Dzuhur</small><input type="number" id="tune-dhuhr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Ashar</small><input type="number" id="tune-asr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Maghrib</small><input type="number" id="tune-maghrib" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Isya'</small><input type="number" id="tune-isha" class="form-control"></div>
+                            </div>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="tab-timer">
+                            <div class="row">
+                                <div class="col-xs-12"><label>Jeda Iqomah per Waktu (Menit)</label></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Subuh</small><input type="number" id="iq-fajr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Dzuhur</small><input type="number" id="iq-dhuhr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Ashar</small><input type="number" id="iq-asr" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Maghrib</small><input type="number" id="iq-maghrib" class="form-control"></div>
+                                <div class="col-xs-4 col-sm-2 form-group"><small>Isya'</small><input type="number" id="iq-isha" class="form-control"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-4 form-group">
+                                    <label>Hitung Mundur Sebelum Adzan (Menit)</label>
+                                    <input type="number" id="tm-wait-adzan" class="form-control">
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Durasi Layar Adzan (Menit)</label>
+                                    <input type="number" id="tm-adzan" class="form-control">
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <label>Durasi Layar Sholat (Menit)</label>
+                                    <input type="number" id="tm-sholat" class="form-control">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6 form-group">
+                                    <label>Pesan Layar Khutbah Jum'at</label>
+                                    <input type="text" id="inp-jumat-text" class="form-control">
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <label>Durasi Khutbah Jum'at (Menit)</label>
+                                    <input type="number" id="inp-jumat-dur" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="tab-info">
+                            <div class="form-group">
+                                <label>Running Text (Pisahkan tiap baris dengan Enter)</label>
+                                <textarea id="inp-running" rows="4" class="form-control"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Slide Info / Hadits (Format: Judul | Isi Pesan | Sumber — satu slide per baris)</label>
+                                <textarea id="inp-info-slides" rows="5" class="form-control"></textarea>
+                            </div>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="tab-simulasi">
+                            <p class="text-muted">Uji coba tampilan layar penuh dan bunyi beep iqomah langsung di perangkat:</p>
+                            <button type="button" class="btn btn-info" onclick="app.testAdzan()"><i class="fa fa-bullhorn"></i> Tes Layar Adzan (5 dtk)</button>
+                            <button type="button" class="btn btn-warning" onclick="app.testIqomah()"><i class="fa fa-hourglass-half"></i> Tes Hitung Mundur Iqomah (8 dtk)</button>
+                            <button type="button" class="btn btn-success" onclick="app.testBeep()"><i class="fa fa-volume-up"></i> Tes Suara Beep</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger pull-left" onclick="app.resetSettings()">Reset Default</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-success" onclick="app.saveSettings()"><i class="fa fa-save"></i> Simpan Pengaturan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/moment-with-locales.js"></script>
+    <script src="js/PrayTimes.js"></script>
+    <script src="js/jquery.marquee.js"></script>
+    <script>
+        var STORAGE_KEY = 'jam_masjid_digital_db_v1';
+        var format = '24h';
+        var lat = -6.14;
+        var lng = 106.59;
+        var timeZone = 7;
+        var dst = 0;
+
+        var app = {
+            db: null,
+            tglHariIni: '',
+            tglBesok: '',
+            jadwalHariIni: {},
+            jadwalBesok: {},
+            timer: false,
+            adzanTimer: false,
+            countDownTimer: false,
+            sholatTimer: false,
+            khutbahTimer: false,
+            nextPrayCount: 0,
+            fajr: '',
+            dhuhr: '',
+            asr: '',
+            maghrib: '',
+            isha: '',
+            audio: new Audio('img/beep.mp3'),
+
+            initialize: function() {
+                var saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    try {
+                        app.db = JSON.parse(saved);
+                        app.boot();
+                        return;
+                    } catch (e) {}
+                }
+                $.getJSON('db/database.json')
+                    .done(function(data) {
+                        app.db = data;
+                        app.boot();
+                    })
+                    .fail(function() {
+                        app.db = app.getDefaultDb();
+                        app.boot();
+                    });
+            },
+
+            getDefaultDb: function() {
+                return {
+                    setting: { nama: "Musholla Ad-Din", lokasi: "Surabaya", latitude: -7.2575, longitude: 112.7521, timeZone: 7, dst: "0" },
+                    prayTimesMethod: "0",
+                    prayTimesAdjust: { fajr: 20, dhuhr: "", asr: "Standard", maghrib: "", isha: 18 },
+                    prayTimesTune: { fajr: 2, dhuhr: 2, asr: 2, maghrib: 2, isha: 2 },
+                    prayName: { fajr: "Subuh", dhuhr: "Dzuhur", asr: "Ashar", maghrib: "Maghrib", isha: "Isya'" },
+                    timeName: { Hours: "Jam", Minutes: "Menit", Seconds: "Detik" },
+                    dayName: { Sunday: "Minggu", Monday: "Senin", Tuesday: "Selasa", Wednesday: "Rabu", Thursday: "Kamis", Friday: "Jum'at", Saturday: "Sabtu" },
+                    monthName: { January: "Januari", February: "Februari", March: "Maret", April: "April", May: "Mei", June: "Juni", July: "Juli", August: "Agustus", September: "September", October: "Oktober", November: "November", December: "Desember" },
+                    timer: { info: 5, wallpaper: 15, wait_adzan: 1, adzan: 3, sholat: 20 },
+                    iqomah: { fajr: 10, dhuhr: 10, asr: 10, maghrib: 10, isha: 10 },
+                    jumat: { active: true, duration: 60, text: "Harap diam saat khotib khutbah" },
+                    tarawih: { active: true, duration: 180 },
+                    info: [
+                        ["سَوُّوا صُفُوفَكُمْ , فَإِنَّ تَسْوِيَةَ الصَّفِّ مِنْ تَمَامِ الصَّلاَةِ", "Luruskanlah shaf-shaf kalian, karena lurusnya shaf adalah kesempurnaan shalat", "HR. Bukhari no.690, Muslim no.433", true],
+                        ["Selamat Datang", "Mohon nonaktifkan atau senyapkan nada dering telepon genggam Anda saat memasuki area masjid", "Pengurus Takmir Masjid", true]
+                    ],
+                    running_text: [
+                        "Luruskan dan rapatkan shaf sholat berjamaah",
+                        "Matikan atau senyapkan nada dering HP selama berada di dalam masjid",
+                        "Ketuk ikon roda gigi di pojok kanan atas untuk mengatur lokasi, iqomah, dan teks berjalan"
+                    ]
+                };
+            },
+
+            boot: function() {
+                app.applyPrayTimesConfig();
+                app.renderStaticContent();
+                app.populateForm();
+                app.tglHariIni = '';
+                if (app.timer) clearInterval(app.timer);
+                app.cekPerDetik();
+                app.timer = setInterval(function() { app.cekPerDetik(); }, 1000);
+                $('#preloader').delay(350).fadeOut('slow');
+            },
+
+            applyPrayTimesConfig: function() {
+                var db = app.db;
+                lat = parseFloat(db.setting.latitude) || -6.14;
+                lng = parseFloat(db.setting.longitude) || 106.59;
+                timeZone = parseFloat(db.setting.timeZone) || 7;
+                dst = parseInt(db.setting.dst || 0, 10);
+
+                if (db.prayTimesMethod === '0') {
+                    var adj = {};
+                    $.each(db.prayTimesAdjust || {}, function(k, v) {
+                        if (v !== '' && v !== null) adj[k] = v;
+                    });
+                    prayTimes.adjust(adj);
+                } else {
+                    prayTimes.setMethod(db.prayTimesMethod);
+                }
+
+                var tune = {};
+                $.each(db.prayTimesTune || {}, function(k, v) {
+                    tune[k] = parseInt(v || 0, 10);
+                });
+                prayTimes.tune(tune);
+            },
+
+            renderStaticContent: function() {
+                var db = app.db;
+                $('#badge-nama').text(db.setting.nama || 'Masjid Digital');
+                $('#badge-lokasi').text(db.setting.lokasi || '');
+
+                // Render slides info/hadits
+                var slidesHtml = '';
+                var idx = 0;
+                $.each(db.info || [], function(k, v) {
+                    if (v[3]) {
+                        slidesHtml += '<div class="item slides ' + (idx === 0 ? 'active' : '') + '">' +
+                            '<div class="hero"><hgroup>' +
+                            '<div class="text1">' + $('<div>').text(v[0]).html() + '</div>' +
+                            '<div class="text2">' + $('<div>').text(v[1]).html().replace(/\n/g, '<br>') + '</div>' +
+                            '<div class="text3">' + $('<div>').text(v[2]).html() + '</div>' +
+                            '</hgroup></div></div>';
+                        idx++;
+                    }
+                });
+                $('#quote-slides').html(slidesHtml);
+                $('#quote-carousel').carousel({ interval: (db.timer.info || 5) * 1000, pause: null });
+                $('#wallpaper-carousel').carousel({ interval: (db.timer.wallpaper || 15) * 1000 });
+
+                // Render running text
+                var marqueeHtml = '';
+                $.each(db.running_text || [], function(k, v) {
+                    if (v && v.trim() !== '') {
+                        marqueeHtml += '<i class="fa fa-square-o" aria-hidden="true"></i> ' + $('<div>').text(v).html();
+                    }
+                });
+                $('#marquee-text').html(marqueeHtml);
+            },
+
+            populateForm: function() {
+                var db = app.db;
+                $('#inp-nama').val(db.setting.nama);
+                $('#inp-lokasi').val(db.setting.lokasi);
+                $('#inp-lat').val(db.setting.latitude);
+                $('#inp-lng').val(db.setting.longitude);
+                $('#inp-tz').val(db.setting.timeZone);
+
+                $('#tune-fajr').val(db.prayTimesTune.fajr || 0);
+                $('#tune-dhuhr').val(db.prayTimesTune.dhuhr || 0);
+                $('#tune-asr').val(db.prayTimesTune.asr || 0);
+                $('#tune-maghrib').val(db.prayTimesTune.maghrib || 0);
+                $('#tune-isha').val(db.prayTimesTune.isha || 0);
+
+                $('#iq-fajr').val(db.iqomah.fajr);
+                $('#iq-dhuhr').val(db.iqomah.dhuhr);
+                $('#iq-asr').val(db.iqomah.asr);
+                $('#iq-maghrib').val(db.iqomah.maghrib);
+                $('#iq-isha').val(db.iqomah.isha);
+
+                $('#tm-wait-adzan').val(db.timer.wait_adzan);
+                $('#tm-adzan').val(db.timer.adzan);
+                $('#tm-sholat').val(db.timer.sholat);
+                $('#inp-jumat-text').val(db.jumat.text);
+                $('#inp-jumat-dur').val(db.jumat.duration);
+
+                $('#inp-running').val((db.running_text || []).join('\n'));
+                var infoLines = [];
+                $.each(db.info || [], function(k, v) {
+                    if (v[3]) infoLines.push(v[0] + ' | ' + v[1] + ' | ' + v[2]);
+                });
+                $('#inp-info-slides').val(infoLines.join('\n'));
+            },
+
+            saveSettings: function() {
+                var db = app.db;
+                db.setting.nama = $('#inp-nama').val().trim() || 'Masjid Digital';
+                db.setting.lokasi = $('#inp-lokasi').val().trim();
+                db.setting.latitude = parseFloat($('#inp-lat').val()) || -6.14;
+                db.setting.longitude = parseFloat($('#inp-lng').val()) || 106.59;
+                db.setting.timeZone = parseFloat($('#inp-tz').val()) || 7;
+
+                db.prayTimesTune.fajr = parseInt($('#tune-fajr').val() || 0, 10);
+                db.prayTimesTune.dhuhr = parseInt($('#tune-dhuhr').val() || 0, 10);
+                db.prayTimesTune.asr = parseInt($('#tune-asr').val() || 0, 10);
+                db.prayTimesTune.maghrib = parseInt($('#tune-maghrib').val() || 0, 10);
+                db.prayTimesTune.isha = parseInt($('#tune-isha').val() || 0, 10);
+
+                db.iqomah.fajr = parseInt($('#iq-fajr').val() || 10, 10);
+                db.iqomah.dhuhr = parseInt($('#iq-dhuhr').val() || 10, 10);
+                db.iqomah.asr = parseInt($('#iq-asr').val() || 10, 10);
+                db.iqomah.maghrib = parseInt($('#iq-maghrib').val() || 10, 10);
+                db.iqomah.isha = parseInt($('#iq-isha').val() || 10, 10);
+
+                db.timer.wait_adzan = parseInt($('#tm-wait-adzan').val() || 1, 10);
+                db.timer.adzan = parseInt($('#tm-adzan').val() || 3, 10);
+                db.timer.sholat = parseInt($('#tm-sholat').val() || 20, 10);
+                db.jumat.text = $('#inp-jumat-text').val().trim() || 'Harap diam saat khotib khutbah';
+                db.jumat.duration = parseInt($('#inp-jumat-dur').val() || 60, 10);
+
+                var runLines = $('#inp-running').val().split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+                db.running_text = runLines.length ? runLines : ['Selamat datang di Jam Masjid Digital'];
+
+                var slideLines = $('#inp-info-slides').val().split('\n').map(function(s) { return s.trim(); }).filter(Boolean);
+                var parsedSlides = [];
+                $.each(slideLines, function(i, line) {
+                    var parts = line.split('|');
+                    parsedSlides.push([
+                        (parts[0] || '').trim(),
+                        (parts[1] || '').trim(),
+                        (parts[2] || '').trim(),
+                        true
+                    ]);
+                });
+                if (parsedSlides.length) db.info = parsedSlides;
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+                $('#settingsModal').modal('hide');
+                app.boot();
+            },
+
+            resetSettings: function() {
+                localStorage.removeItem(STORAGE_KEY);
+                $('#settingsModal').modal('hide');
+                app.initialize();
+            },
+
+            testBeep: function() {
+                app.audio.currentTime = 0;
+                app.audio.play().catch(function() {});
+            },
+
+            testAdzan: function() {
+                $('#settingsModal').modal('hide');
+                $('#display-adzan>div').text('Dzuhur');
+                $('#display-adzan').show();
+                setTimeout(function() { $('#display-adzan').fadeOut(); }, 5000);
+            },
+
+            testIqomah: function() {
+                $('#settingsModal').modal('hide');
+                var t = moment().add(8, 'seconds');
+                app.runFullCountDown(t, 'IQOMAH', false);
+            },
+
+            cekPerDetik: function() {
+                if (!app.tglHariIni || moment().format('YYYY-MM-DD') != moment(app.tglHariIni).format('YYYY-MM-DD')) {
+                    app.tglHariIni = moment();
+                    app.tglBesok = moment().add(1, 'days');
+                    app.jadwalHariIni = app.getJadwal(moment(app.tglHariIni).toDate());
+                    app.jadwalBesok = app.getJadwal(moment(app.tglBesok).toDate());
+                    app.fajr = moment(app.jadwalHariIni.fajr, 'HH:mm');
+                    app.dhuhr = moment(app.jadwalHariIni.dhuhr, 'HH:mm');
+                    app.asr = moment(app.jadwalHariIni.asr, 'HH:mm');
+                    app.maghrib = moment(app.jadwalHariIni.maghrib, 'HH:mm');
+                    app.isha = moment(app.jadwalHariIni.isha, 'HH:mm');
+                }
+                app.showJadwal();
+                app.displaySchedule();
+            },
+
+            getJadwal: function(jadwalDate) {
+                return prayTimes.getTimes(jadwalDate, [lat, lng], timeZone, dst, format);
+            },
+
+            showJadwal: function() {
+                let jamSekarang = moment();
+                let jamDelay = moment().subtract(5, 'minutes');
+                let jadwal = '';
+                let hari = app.db.dayName[jamSekarang.format("dddd")];
+                let bulan = app.db.monthName[jamSekarang.format("MMMM")];
+
+                $('#jam').html(jamSekarang.format("HH.mm[<div>]ss[</div>]"));
+                $('#tgl').html(jamSekarang.format("[" + hari + "], DD [" + bulan + "] YYYY"));
+
+                if ($('.full-screen').is(":visible")) {
+                    $('#full-screen-clock').html(jamSekarang.format("[<i class='fa fa-clock-o'></i>&nbsp;&nbsp;]HH:mm"));
+                    $('#full-screen-clock').slideDown();
+                } else {
+                    $('#full-screen-clock').slideUp();
+                }
+
+                let jadwalDipake = app.jadwalHariIni;
+                let jadwalPlusIcon = '';
+                if (jamDelay > app.isha) {
+                    jadwalDipake = app.jadwalBesok;
+                    jadwalPlusIcon = '<span><i class="fa fa-plus" aria-hidden="true"></i></span>';
+                }
+                $.each(app.db.prayName, function(k, v) {
+                    let css = '';
+                    if (k == 'isha' && jamDelay < app.isha && jamDelay > app.maghrib) css = 'active';
+                    else if (k == 'maghrib' && jamDelay < app.maghrib && jamDelay > app.asr) css = 'active';
+                    else if (k == 'asr' && jamDelay < app.asr && jamDelay > app.dhuhr) css = 'active';
+                    else if (k == 'dhuhr' && jamDelay < app.dhuhr && jamDelay > app.fajr) css = 'active';
+                    else if (k == 'fajr' && (jamDelay < app.fajr || jamDelay > app.isha)) css = 'active';
+                    jadwal += '<div class="row ' + css + '"><div class="col-xs-5">' + v + '</div><div class="col-xs-7">' + jadwalDipake[k] + jadwalPlusIcon + '</div></div>';
+                });
+                $('#jadwal').html(jadwal);
+            },
+
+            displaySchedule: function() {
+                let waitAdzan = moment().add(app.db.timer.wait_adzan, 'minutes').format('YYYY-MM-DD HH:mm:ss');
+                let jamSekarang = moment().format('YYYY-MM-DD HH:mm:ss');
+
+                $.each(app.db.prayName, function(k, v) {
+                    let t = moment(app[k]);
+                    let jadwal = t.format('YYYY-MM-DD HH:mm:ss');
+                    let stIqomah = t.add(app.db.timer.adzan, 'minutes').format('YYYY-MM-DD HH:mm:ss');
+                    let enIqomah = moment(stIqomah, 'YYYY-MM-DD HH:mm:ss').add(app.db.iqomah[k], 'minutes');
+
+                    if (waitAdzan == jadwal) app.runRightCountDown(app[k], 'Menuju ' + v);
+                    else if (jadwal == jamSekarang) app.showDisplayAdzan(v);
+                    else if (stIqomah == jamSekarang) {
+                        if (moment().format('dddd') == 'Friday' && app.db.jumat.active && k == 'dhuhr') {
+                            app.showDisplayKhutbah();
+                        } else {
+                            app.runFullCountDown(enIqomah, 'IQOMAH', true);
+                        }
+                    }
+                });
+            },
+
+            getNextPray: function() {
+                let jamSekarang = moment();
+                let nextPray = 'fajr';
+                let jadwalDipake = false;
+                if (jamSekarang > app.isha) {
+                    jadwalDipake = moment(app.jadwalBesok[nextPray], 'HH:mm').add(1, 'Day');
+                } else {
+                    $.each(app.db.prayName, function(k, v) {
+                        if (jamSekarang < app[k]) {
+                            nextPray = k;
+                            return false;
+                        }
+                    });
+                    jadwalDipake = moment(app.jadwalHariIni[nextPray], 'HH:mm');
+                }
+                return { pray: nextPray, date: jadwalDipake };
+            },
+
+            showCountDownNextPray: function() {
+                let nextPray = app.getNextPray();
+                if (app.countDownTimer) return;
+                app.nextPrayCount = 0;
+                app.countDownTimer = setInterval(function() {
+                    let t = app.countDownCalculate(nextPray.date);
+                    $('#right-counter .counter>h1').html('Menuju ' + app.db.prayName[nextPray.pray]);
+                    $('#right-counter .counter>.hh').html(t.hours + '<span>' + app.db.timeName.Hours + '</span>');
+                    $('#right-counter .counter>.ii').html(t.minutes + '<span>' + app.db.timeName.Minutes + '</span>');
+                    $('#right-counter .counter>.ss').html(t.seconds + '<span>' + app.db.timeName.Seconds + '</span>');
+                    $('#right-counter').slideDown();
+                    $('#quote').hide();
+                    app.nextPrayCount++;
+                    if (app.nextPrayCount >= 30) {
+                        clearInterval(app.countDownTimer);
+                        app.countDownTimer = false;
+                        $('#right-counter').fadeOut();
+                        $('#quote').fadeIn();
+                    }
+                }, 1000);
+            },
+
+            showDisplayAdzan: function(prayName) {
+                if (!app.adzanTimer) {
+                    $('#display-adzan>div').text(prayName);
+                    $('#display-adzan').show();
+                    app.adzanTimer = setTimeout(function() {
+                        $('#display-adzan').fadeOut();
+                        app.adzanTimer = false;
+                    }, (app.db.timer.adzan * 60 * 1000) + 1500);
+                }
+            },
+
+            showDisplayKhutbah: function() {
+                if (!app.khutbahTimer) {
+                    $('#display-khutbah>div').text(app.db.jumat.text);
+                    $('#display-khutbah').show();
+                    app.khutbahTimer = setTimeout(function() {
+                        app.khutbahTimer = false;
+                        app.showDisplaySholat();
+                        $('#display-khutbah').fadeOut();
+                    }, app.db.jumat.duration * 60 * 1000);
+                }
+            },
+
+            showDisplaySholat: function() {
+                if (!app.khutbahTimer) {
+                    let jamSekarang = moment();
+                    let duration = (jamSekarang > app.isha && app.db.tarawih.active) ? app.db.tarawih.duration : app.db.timer.sholat;
+                    $('#display-sholat').show();
+                    app.khutbahTimer = setTimeout(function() {
+                        $('#display-sholat').fadeOut();
+                        app.khutbahTimer = false;
+                        app.showCountDownNextPray();
+                    }, duration * 60 * 1000);
+                }
+            },
+
+            runFullCountDown: function(jam, title, runDisplaySholat) {
+                if (app.countDownTimer) return;
+                app.countDownTimer = setInterval(function() {
+                    let t = app.countDownCalculate(jam);
+                    $('#count-down .counter>h1').html(title);
+                    $('#count-down .counter>.hh').html(t.hours + '<span>' + app.db.timeName.Hours + '</span>');
+                    $('#count-down .counter>.ii').html(t.minutes + '<span>' + app.db.timeName.Minutes + '</span>');
+                    $('#count-down .counter>.ss').html(t.seconds + '<span>' + app.db.timeName.Seconds + '</span>');
+                    $('#count-down').fadeIn();
+                    if (t.distance == 5) {
+                        app.audio.play().catch(function() {});
+                    }
+                    if (t.distance < 1) {
+                        clearInterval(app.countDownTimer);
+                        app.countDownTimer = false;
+                        $('#count-down').fadeOut();
+                        if (runDisplaySholat) {
+                            app.showDisplaySholat();
+                        }
+                    }
+                }, 1000);
+            },
+
+            runRightCountDown: function(jam, title) {
+                if (app.countDownTimer) return;
+                app.countDownTimer = setInterval(function() {
+                    let t = app.countDownCalculate(jam);
+                    $('#right-counter .counter>h1').html(title);
+                    $('#right-counter .counter>.hh').html(t.hours + '<span>' + app.db.timeName.Hours + '</span>');
+                    $('#right-counter .counter>.ii').html(t.minutes + '<span>' + app.db.timeName.Minutes + '</span>');
+                    $('#right-counter .counter>.ss').html(t.seconds + '<span>' + app.db.timeName.Seconds + '</span>');
+                    $('#right-counter').slideDown();
+                    $('#quote').hide();
+                    if (t.distance < 1) {
+                        clearInterval(app.countDownTimer);
+                        app.countDownTimer = false;
+                        $('#right-counter').fadeOut();
+                        $('#quote').fadeIn();
+                    }
+                }, 1000);
+            },
+
+            countDownCalculate: function(jam) {
+                let jamSekarang = moment();
+                let distance = Math.round(jam.diff(jamSekarang, 'seconds', true));
+                let hours = Math.floor((distance % (60 * 60 * 24)) / (60 * 60));
+                let minutes = Math.floor((distance % (60 * 60)) / 60);
+                let seconds = Math.floor((distance % 60));
+                hours = (hours >= 0 && hours < 10) ? '0' + hours : hours;
+                minutes = (minutes >= 0 && minutes < 10) ? '0' + minutes : minutes;
+                seconds = (seconds >= 0 && seconds < 10) ? '0' + seconds : seconds;
+                return { distance: distance, hours: hours, minutes: minutes, seconds: seconds };
+            }
+        };
+
+        $(document).ready(function() {
+            app.initialize();
+        });
+    </script>
+</body>
+</html>
