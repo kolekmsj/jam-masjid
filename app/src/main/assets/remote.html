@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Jam Masjid Digital</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #072247; color: #f8fafc; padding: 14px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 4px; color: #ffe600; }
+    .sub { color: #cbd5e1; font-size: 0.85rem; margin-bottom: 14px; }
+    .card { background: #0c3669; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .card h2 { font-size: 1rem; margin: 0 0 10px; color: #ffffff; }
+    label { display: block; font-size: 0.82rem; color: #cbd5e1; margin: 8px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.25); background: #051c38; color: #ffffff; font-size: 0.95rem;
+    }
+    textarea { min-height: 70px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button { border: none; border-radius: 8px; padding: 11px 14px; font-weight: 700; cursor: pointer; background: #ffe600; color: #062142; }
+    button.secondary { background: #165496; color: #ffffff; }
+    .status { margin-top: 10px; padding: 10px; border-radius: 8px; background: #04152b; font-size: 0.85rem; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Remote Jam Masjid Digital</h1>
+    <div class="sub">Atur tampilan jam masjid dari HP lain melalui jaringan Wi-Fi / hotspot yang sama</div>
+
+    <div class="card">
+      <h2>1. Koneksi Perangkat Display</h2>
+      <label for="baseUrl">Alamat Server Aplikasi (Port 8081)</label>
+      <input id="baseUrl" type="text" />
+      <div class="btn-row">
+        <button type="button" class="secondary" onclick="loadConfig()">Muat Pengaturan dari TV/HP</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Identitas &amp; Wilayah</h2>
+      <div class="grid-2">
+        <div><label>Nama Masjid</label><input id="mosque" type="text" /></div>
+        <div><label>Kota / Daerah</label><input id="location" type="text" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Latitude</label><input id="latitude" type="text" /></div>
+        <div><label>Longitude</label><input id="longitude" type="text" /></div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Zona Waktu</label>
+          <select id="timezone">
+            <option value="7">WIB (UTC +7)</option>
+            <option value="8">WITA (UTC +8)</option>
+            <option value="9">WIT (UTC +9)</option>
+          </select>
+        </div>
+        <div>
+          <label>Mode Tampilan</label>
+          <select id="displayMode">
+            <option value="background">Foto Latar Penuh</option>
+            <option value="info">Slide Informasi</option>
+            <option value="youtube">Tayangan YouTube</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Petugas Jum'at &amp; Teks Berjalan</h2>
+      <div class="grid-2">
+        <div><label>Khatib Jumat</label><input id="jumatKhatib" type="text" /></div>
+        <div><label>Imam Salat Jumat</label><input id="jumatImam" type="text" /></div>
+      </div>
+      <label>Tema Khutbah</label>
+      <input id="jumatTema" type="text" />
+      <label>URL YouTube (Opsional)</label>
+      <input id="youtube" type="text" />
+      <label>Teks Berjalan (Running Text)</label>
+      <textarea id="message"></textarea>
+
+      <div class="btn-row">
+        <button type="button" onclick="saveConfig()">SIMPAN &amp; KIRIM KE LAYAR</button>
+      </div>
+      <div class="status" id="statusBox">Siap terhubung ke server lokal...</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const defaultOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+      ? window.location.origin
+      : 'http://127.0.0.1:8081';
+    $('baseUrl').value = defaultOrigin;
+
+    function setStatus(msg) { $('statusBox').textContent = msg; }
+
+    async function loadConfig() {
+      const base = $('baseUrl').value.replace(/\/$/, '');
+      setStatus('Mengambil pengaturan dari ' + base + ' ...');
+      try {
+        const res = await fetch(base + '/api/settings', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const d = await res.json();
+        if (d.mosque) $('mosque').value = d.mosque;
+        if (d.location) $('location').value = d.location;
+        if (d.latitude !== undefined) $('latitude').value = d.latitude;
+        if (d.longitude !== undefined) $('longitude').value = d.longitude;
+        if (d.timezone !== undefined) $('timezone').value = String(d.timezone);
+        if (d.displayMode) $('displayMode').value = d.displayMode;
+        if (d.jumatKhatib) $('jumatKhatib').value = d.jumatKhatib;
+        if (d.jumatImam) $('jumatImam').value = d.jumatImam;
+        if (d.jumatTema) $('jumatTema').value = d.jumatTema;
+        if (d.youtube) $('youtube').value = d.youtube;
+        if (d.message) $('message').value = d.message;
+        setStatus('Pengaturan berhasil dimuat!');
+      } catch (e) {
+        setStatus('Gagal memuat: ' + e.message);
+      }
+    }
+
+    async function saveConfig() {
+      const base = $('baseUrl').value.replace(/\/$/, '');
+      const payload = {
+        mosque: $('mosque').value.trim(),
+        location: $('location').value.trim(),
+        latitude: parseFloat(String($('latitude').value).replace(',', '.')) || -7.2575,
+        longitude: parseFloat(String($('longitude').value).replace(',', '.')) || 112.7521,
+        timezone: parseFloat($('timezone').value) || 7,
+        displayMode: $('displayMode').value,
+        jumatKhatib: $('jumatKhatib').value.trim(),
+        jumatImam: $('jumatImam').value.trim(),
+        jumatTema: $('jumatTema').value.trim(),
+        youtube: $('youtube').value.trim(),
+        message: $('message').value,
+        _updatedAt: Date.now()
+      };
+      setStatus('Mengirim pengaturan ke ' + base + ' ...');
+      try {
+        const res = await fetch(base + '/api/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setStatus('Tersimpan dan diterapkan ke layar utama!');
+      } catch (e) {
+        setStatus('Gagal mengirim: ' + e.message);
+      }
+    }
+
+    loadConfig();
+  </script>
+</body>
+</html>

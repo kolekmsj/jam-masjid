@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jam Masjid Digital</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="screen">
+    <div id="background"></div>
+    <div class="bg-vignette"></div>
+
+    <!-- Header Atas -->
+    <header class="topbar">
+      <div class="mosque-banner" id="openAdminBtn" title="Klik untuk membuka Pengaturan">
+        <div class="mosque-logo">
+          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#ffffff"/>
+            <path d="M35 10a9 9 0 1 0 7.5 13.9A7.2 7.2 0 1 1 35 10z" fill="#0c4c8a"/>
+            <polygon points="39,14 40.3,17 43.5,17.3 41,19.4 41.8,22.5 39,20.8 36.2,22.5 37,19.4 34.5,17.3 37.7,17" fill="#0c4c8a"/>
+            <path d="M20 40c0-8 12-15 12-15s12 7 12 15v12h-6v-9a6 6 0 0 0-12 0v9h-6V40z" fill="#0c4c8a"/>
+            <rect x="16" y="34" width="3" height="18" rx="1.5" fill="#0c4c8a"/>
+            <rect x="45" y="34" width="3" height="18" rx="1.5" fill="#0c4c8a"/>
+          </svg>
+        </div>
+        <div class="mosque-text">
+          <h1 id="mosque">Masjid Nurul Himmah</h1>
+          <p id="locationText">Surabaya, Jawa Timur</p>
+        </div>
+      </div>
+
+      <div class="top-right-group">
+        <div class="date-bar" id="dateBar">Kamis, 3 Des 2026 / 22 Jumadil Akhir 1448 H</div>
+        <div class="countdown-pill" id="countdownPill">
+          <span class="clock-icon">🕒</span>
+          <span id="nextLabel">Maghrib</span>
+          <strong id="count">-00:16:10</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Area Tengah: Info/Laporan Masjid & YouTube -->
+    <section class="stage-area" id="stageArea">
+      <div class="info-stage" id="infoStage" hidden>
+        <div class="info-card">
+          <div class="info-card-header">
+            <span class="info-badge" id="slideBadge">INFORMASI MASJID</span>
+            <div class="slide-dots" id="slideDots"></div>
+          </div>
+          <div class="info-card-body" id="slideContent"></div>
+        </div>
+      </div>
+
+      <div class="youtube-stage" id="youtubeStage" hidden>
+        <iframe id="youtube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- Overlay Hitung Mundur Iqomah -->
+    <div class="iqomah-overlay" id="iqomahOverlay" hidden>
+      <div class="iqomah-box">
+        <div class="iqomah-title" id="iqomahTitle">MENUJU IQOMAH</div>
+        <div class="iqomah-timer" id="iqomahTimer">00:00</div>
+        <div class="iqomah-sub" id="iqomahSub">Luruskan dan rapatkan shaf</div>
+      </div>
+    </div>
+
+    <!-- Dock Bawah: Jam Analog + Bar Jadwal 6 Waktu + Running Text -->
+    <footer class="bottom-dock">
+      <div class="analog-clock-wrap" id="analogClockWrap">
+        <div class="analog-clock" id="analogClock">
+          <div class="clock-dial" id="clockDial"></div>
+          <div class="hand hour-hand" id="hourHand"></div>
+          <div class="hand minute-hand" id="minuteHand"></div>
+          <div class="hand second-hand" id="secondHand"></div>
+          <div class="center-cap"></div>
+        </div>
+      </div>
+
+      <div class="schedule-ticker-wrap">
+        <section class="prayer-row" id="prayerRow"></section>
+        <div class="ticker">
+          <marquee id="runningText" scrollamount="5"></marquee>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Panel Pengaturan Lengkap -->
+  <section id="admin" hidden>
+    <div class="admin-card">
+      <div class="admin-top-bar">
+        <div>
+          <h2>Pengaturan</h2>
+          <p class="admin-subtitle">Atur identitas masjid, wilayah otomatis, gambar latar, YouTube, serta laporan kas &amp; petugas Jumat.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="closeAdmin">Kembali ke Layar Utama</button>
+      </div>
+
+      <div class="remote-info-box">
+        <strong>Remote Web Lokal (HP Lain di Jaringan Wi-Fi / Hotspot Sama)</strong>
+        <p id="remoteUrlText">Memuat alamat remote lokal...</p>
+        <div class="remote-actions">
+          <button type="button" class="btn-secondary" id="copyRemoteBtn">Salin Alamat Remote</button>
+          <button type="button" class="btn-secondary" id="testBeepBtn">Tes Suara Beep</button>
+          <button type="button" class="btn-secondary" id="testIqomahBtn">Tes Iqomah (8 dtk)</button>
+        </div>
+      </div>
+
+      <!-- 1. Mode Tampilan Layar Tengah -->
+      <h3 class="section-title">1. Mode Tampilan Layar Tengah</h3>
+      <div class="grid">
+        <div>
+          <label>Mode Utama Layar Tengah</label>
+          <select id="displayMode">
+            <option value="background">Foto Latar Penuh (Seperti Desain Utama)</option>
+            <option value="info">Slide Informasi &amp; Pengumuman Masjid</option>
+            <option value="youtube">Tayangan Video / Live Streaming YouTube</option>
+            <option value="auto">Otomatis Bergantian (Latar, Info &amp; YouTube)</option>
+          </select>
+        </div>
+        <div>
+          <label>Durasi Pergantian Slide Informasi (detik)</label>
+          <input id="infoSlideDuration" type="number" min="4" max="120" value="12">
+        </div>
+      </div>
+
+      <!-- 2. Identitas Masjid & Wilayah Otomatis -->
+      <h3 class="section-title">2. Identitas Masjid &amp; Wilayah Otomatis (Jadwal Salat)</h3>
+      <div class="grid">
+        <div>
+          <label>Nama Masjid / Musholla</label>
+          <input id="mosqueInput" type="text">
+        </div>
+        <div>
+          <label>Kota / Daerah</label>
+          <input id="locationInput" type="text">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Sumber Jadwal Salat</label>
+          <select id="scheduleMode">
+            <option value="auto">Otomatis Sesuai Wilayah / Koordinat (Kemenag)</option>
+            <option value="manual">Manual Sesuai Input Waktu Salat</option>
+          </select>
+        </div>
+        <div>
+          <label>Pilih Wilayah / Kota Cepat</label>
+          <select id="quickCitySelect">
+            <option value="">-- Pilih Kota / Kabupaten --</option>
+            <option value="-7.2575|112.7521|7|Surabaya, Jawa Timur">Surabaya, Jawa Timur</option>
+            <option value="-6.14|106.59|7|Bekasi, Jawa Barat">Bekasi, Jawa Barat</option>
+            <option value="-6.2088|106.8456|7|DKI Jakarta">DKI Jakarta</option>
+            <option value="-6.9175|107.6191|7|Bandung, Jawa Barat">Bandung, Jawa Barat</option>
+            <option value="-7.7956|110.3695|7|Yogyakarta">Yogyakarta</option>
+            <option value="-7.9666|112.6326|7|Malang, Jawa Timur">Malang, Jawa Timur</option>
+            <option value="-5.1477|119.4327|8|Makassar, Sulawesi Selatan">Makassar, Sulawesi Selatan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Latitude (Garis Lintang)</label>
+          <input id="latInput" type="text">
+        </div>
+        <div>
+          <label>Longitude (Garis Bujur)</label>
+          <input id="lngInput" type="text">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Zona Waktu (UTC Offset)</label>
+          <select id="tzInput">
+            <option value="7">WIB (UTC +7)</option>
+            <option value="8">WITA (UTC +8)</option>
+            <option value="9">WIT (UTC +9)</option>
+          </select>
+        </div>
+        <div class="gps-box">
+          <button type="button" class="btn-secondary" id="gpsBtn">📍 Ambil Lokasi GPS Perangkat Otomatis</button>
+          <small>Koordinat menentukan jam salat otomatis setiap hari.</small>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Koreksi Tanggal Hijriah (hari)</label>
+          <input id="hijriOffsetInput" type="number" min="-5" max="5" value="0">
+        </div>
+        <div>
+          <label>Tampilkan Kolom Jumat / Dzuhur</label>
+          <select id="fridayModeInput">
+            <option value="auto">Otomatis "Jumu'ah" saat Hari Jumat</option>
+            <option value="dzuhur">Selalu Tampilkan Dzuhur</option>
+            <option value="jumat">Selalu Tampilkan Jumu'ah</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 3. Gambar Latar Belakang -->
+      <h3 class="section-title">3. Gambar Latar Belakang</h3>
+      <div class="grid">
+        <div class="photo-picker-box">
+          <label>Tambah Foto dari Galeri HP / Perangkat</label>
+          <input id="photoInput" type="file" accept="image/*" multiple>
+          <small>Pilih satu atau beberapa foto sekaligus untuk slideshow.</small>
+        </div>
+        <div>
+          <label>URL Gambar Background Online (opsional, bukan link YouTube)</label>
+          <input id="bgInput" type="text" placeholder="https://contoh.com/masjid.jpg">
+          <div class="photo-picker-box" style="margin-top:8px;">
+            <span id="photoInfo">Belum ada foto lokal tersimpan.</span>
+            <button type="button" class="btn-danger" id="clearPhotosBtn" style="margin-top:6px;">Hapus Semua Foto Lokal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Durasi Slideshow Background (detik)</label>
+          <input id="slideDuration" type="number" min="5" max="300" value="15">
+        </div>
+      </div>
+
+      <!-- 4. Tayangan YouTube -->
+      <h3 class="section-title">4. Tayangan YouTube</h3>
+      <div class="full-row">
+        <label>URL Video atau Live Streaming YouTube</label>
+        <input id="ytInput" type="text" placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/...">
+      </div>
+
+      <!-- 5. Jadwal Salat, Jeda Iqomah & Koreksi -->
+      <h3 class="section-title">5. Jadwal Salat, Jeda Iqomah &amp; Koreksi</h3>
+      <label>Waktu Salat (Otomatis terisi jika mode Wilayah/GPS aktif, atau ubah manual)</label>
+      <div class="grid-6" id="timesBox"></div>
+
+      <label style="margin-top:12px;">Jeda Iqomah (menit)</label>
+      <div class="grid-6" id="iqBox"></div>
+
+      <label style="margin-top:12px;">Koreksi / Ihtiyat Waktu Salat (menit, default +2 menit)</label>
+      <div class="grid-6" id="offsetsBox"></div>
+
+      <!-- 6. Laporan Keuangan / Kas Masjid -->
+      <h3 class="section-title">6. Laporan Keuangan / Kas Masjid</h3>
+      <div class="kas-grid">
+        <div>
+          <label>Saldo Awal (Rp)</label>
+          <input id="kasAwal" type="number" value="12500000">
+        </div>
+        <div>
+          <label>Pemasukan (Rp)</label>
+          <input id="kasMasuk" type="number" value="2350000">
+        </div>
+        <div>
+          <label>Pengeluaran (Rp)</label>
+          <input id="kasKeluar" type="number" value="850000">
+        </div>
+      </div>
+      <div class="full-row">
+        <label>Catatan Kas / Keterangan</label>
+        <input id="kasNote" type="text">
+      </div>
+
+      <!-- 7. Petugas Salat Jumat -->
+      <h3 class="section-title">7. Petugas Salat Jumat</h3>
+      <div class="grid">
+        <div>
+          <label>Khatib Jumat</label>
+          <input id="jumatKhatib" type="text">
+        </div>
+        <div>
+          <label>Imam Salat Jumat</label>
+          <input id="jumatImam" type="text">
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Muadzin / Bilal</label>
+          <input id="jumatMuadzin" type="text">
+        </div>
+        <div>
+          <label>Tema Khutbah / Catatan Jumat</label>
+          <input id="jumatTema" type="text">
+        </div>
+      </div>
+
+      <!-- 8. Pengumuman, Laporan Kegiatan & Running Text -->
+      <h3 class="section-title">8. Pengumuman, Laporan Kegiatan &amp; Running Text</h3>
+      <div class="full-row">
+        <label>Pengumuman Masjid</label>
+        <textarea id="announcementInput"></textarea>
+      </div>
+      <div class="full-row">
+        <label>Laporan Kegiatan / Informasi Masjid Lainnya</label>
+        <textarea id="reportInput"></textarea>
+      </div>
+      <div class="full-row">
+        <label>Teks Berjalan (Running Text di Bawah)</label>
+        <textarea id="message"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="save">SIMPAN PENGATURAN</button>
+      </div>
+      <div class="saved-msg" id="saved"></div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

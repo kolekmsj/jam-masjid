@@ -1,0 +1,592 @@
+:root {
+  --blue-dark: #06254a;
+  --blue-main: #0c4785;
+  --blue-light: #1562b2;
+  --gold-bright: #ffe600;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #062142 0%, #114b8a 52%, #07284f 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+#screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 52% 38%, #195ca3 0%, #0b3669 65%, #051b36 100%);
+  overflow: hidden;
+}
+
+#background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0a3566 0%, #165496 50%, #072447 100%);
+  background-position: center;
+  background-size: cover;
+  opacity: 0.35;
+  transition: background-image 1s ease-in-out;
+  z-index: 0;
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 21, 44, 0.35) 0%,
+    rgba(10, 46, 89, 0.12) 50%,
+    rgba(3, 15, 33, 0.65) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.topbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.mosque-banner {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 16px);
+  background: linear-gradient(90deg, rgba(6, 33, 68, 0.96) 0%, rgba(16, 71, 132, 0.92) 85%, rgba(16, 71, 132, 0) 100%);
+  padding: clamp(10px, 1.4vh, 14px) clamp(26px, 3.6vw, 48px) clamp(12px, 1.6vh, 18px) clamp(14px, 1.8vw, 22px);
+  border-bottom-right-radius: 34px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  max-width: 60%;
+}
+
+.mosque-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mosque-logo svg {
+  width: clamp(38px, 4.2vw, 56px);
+  height: clamp(38px, 4.2vw, 56px);
+}
+
+.mosque-text h1 {
+  font-size: clamp(18px, 2.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.mosque-text p {
+  font-size: clamp(12px, 1.25vw, 17px);
+  color: rgba(232, 242, 255, 0.88);
+  margin-top: 2px;
+}
+
+.top-right-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: clamp(10px, 1.4vh, 14px) clamp(14px, 2vw, 24px) 0 0;
+}
+
+.date-bar {
+  font-size: clamp(12px, 1.35vw, 18px);
+  font-weight: 600;
+  color: #f4f8ff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.countdown-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #092447;
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: clamp(13px, 1.45vw, 20px);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.stage-area {
+  position: relative;
+  z-index: 8;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  pointer-events: none;
+}
+
+.info-stage, .youtube-stage {
+  width: 100%;
+  max-width: 920px;
+  pointer-events: auto;
+}
+
+.info-card {
+  background: rgba(5, 25, 54, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 18px 24px;
+  backdrop-filter: blur(6px);
+}
+
+.info-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.info-badge {
+  background: #facc15;
+  color: #08203e;
+  font-weight: 800;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.slide-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.slide-dot.active {
+  background: #facc15;
+}
+
+.info-card-body {
+  font-size: clamp(15px, 1.8vw, 24px);
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.youtube-stage {
+  height: 54vh;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+.youtube-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.iqomah-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(4, 20, 44, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iqomah-box {
+  text-align: center;
+  padding: 32px 48px;
+  border-radius: 20px;
+  background: rgba(12, 55, 106, 0.85);
+  border: 2px solid rgba(255, 230, 0, 0.65);
+}
+
+.iqomah-title {
+  font-size: clamp(24px, 3.5vw, 46px);
+  font-weight: 800;
+  color: #ffe600;
+}
+
+.iqomah-timer {
+  font-size: clamp(46px, 8vw, 96px);
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.iqomah-sub {
+  font-size: clamp(16px, 2vw, 26px);
+  color: #e2e8f0;
+}
+
+.bottom-dock {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+}
+
+.analog-clock-wrap {
+  position: relative;
+  z-index: 25;
+  flex-shrink: 0;
+  width: clamp(114px, 13.5vw, 178px);
+  height: clamp(114px, 13.5vw, 178px);
+  margin-left: 12px;
+  margin-bottom: -24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+.analog-clock {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #17569c 0%, #093569 78%, #052042 100%);
+  border: 5px solid #ffffff;
+}
+
+.clock-dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.dial-tick {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 2px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.8);
+  transform-origin: 50% calc(var(--clock-size, 150px) / 2 - 5px);
+}
+
+.dial-tick.major {
+  width: 3px;
+  height: 12px;
+  background: #ffffff;
+}
+
+.dial-num {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(10px, 1.15vw, 15px);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 999px;
+}
+
+.hour-hand {
+  width: 5px;
+  height: 28%;
+  background: #ffffff;
+  margin-left: -2.5px;
+  z-index: 3;
+}
+
+.minute-hand {
+  width: 3.5px;
+  height: 39%;
+  background: #ffffff;
+  margin-left: -1.75px;
+  z-index: 4;
+}
+
+.second-hand {
+  width: 2px;
+  height: 44%;
+  background: #ef4444;
+  margin-left: -1px;
+  transform-origin: 50% 84%;
+  z-index: 5;
+}
+
+.center-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #ef4444;
+  z-index: 6;
+}
+
+.schedule-ticker-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.prayer-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding-left: clamp(8px, 1.5vw, 24px);
+  background: linear-gradient(180deg, rgba(16, 68, 129, 0.92) 0%, rgba(7, 34, 70, 0.97) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.prayer-slot {
+  padding: clamp(6px, 1vh, 12px) 6px;
+  text-align: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.prayer-slot:last-child {
+  border-right: none;
+}
+
+.prayer-slot .name {
+  font-size: clamp(12px, 1.45vw, 20px);
+  font-weight: 500;
+  color: rgba(235, 245, 255, 0.92);
+}
+
+.prayer-slot .time {
+  font-size: clamp(17px, 2.35vw, 33px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+.prayer-slot.active {
+  background: linear-gradient(180deg, rgba(255, 230, 0, 0.22) 0%, rgba(12, 48, 94, 0.96) 100%);
+}
+
+.prayer-slot.active .name,
+.prayer-slot.active .time {
+  color: var(--gold-bright);
+}
+
+.ticker {
+  background: #030d1c;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding-left: clamp(110px, 14vw, 185px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ticker marquee {
+  width: 100%;
+  font-size: clamp(13px, 1.35vw, 18px);
+  color: #f8fafc;
+}
+
+/* PANEL PENGATURAN */
+#admin {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #eef2f6;
+  color: #1e293b;
+  overflow-y: auto;
+  padding: 20px 14px 50px;
+}
+
+.admin-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
+}
+
+.admin-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-card h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0f294a;
+}
+
+.admin-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.remote-info-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  font-size: 13px;
+  color: #1e3a8a;
+}
+
+.remote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f294a;
+  margin: 22px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.full-row {
+  margin-bottom: 12px;
+}
+
+#admin label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+}
+
+#admin input,
+#admin select,
+#admin textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+#admin textarea {
+  min-height: 78px;
+}
+
+.gps-box, .photo-picker-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.gps-box small, .photo-picker-box small {
+  display: block;
+  margin-top: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 14px 18px;
+  background: #0d47a1;
+  color: #ffffff;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.btn-secondary {
+  padding: 9px 14px;
+  background: #e2e8f0;
+  color: #0f294a;
+  font-size: 13px;
+}
+
+.btn-danger {
+  padding: 7px 12px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.actions {
+  margin-top: 18px;
+}
+
+.saved-msg {
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 700;
+  color: #15803d;
+}
+
+@media (max-width: 768px) {
+  .grid, .grid-6, .kas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mosque-banner {
+    max-width: 100%;
+  }
+}
